@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chocolate Day 💝</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#ffe6ef;
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  padding:20px;
+  text-align:center;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+.screen.active{display:flex;}
+
+img{
+  width:100%;
+  max-width:320px;
+  margin:12px 0;
+}
+
+.top-text{
+  font-family:'Pacifico',cursive;
+  font-size:30px;
+  color:#ff2f75;
+}
+.bottom-text{
+  font-family:'Pacifico',cursive;
+  font-size:26px;
+  color:#ff2f75;
+}
+
+button{
+  margin-top:22px;
+  padding:14px 34px;
+  border:none;
+  border-radius:30px;
+  background:#ff4d88;
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(0,0,0,0.25);
+}
+button:active{transform:scale(0.95);}
+
+/* Card style */
+.card{
+  background:#ffd6e8;
+  padding:25px 20px;
+  border-radius:22px;
+  max-width:340px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+.card h2{
+  font-family:'Pacifico',cursive;
+  color:#ff2f75;
+  margin-bottom:12px;
+}
+.card p{
+  font-size:16px;
+  color:#d6336c;
+  line-height:1.6;
+}
+
+/* ❤️🎀💕 EMOJI SHOWER STYLE */
+.emoji{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 6s linear forwards;
+  pointer-events:none;
+  z-index:9999;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(1);opacity:1;}
+  100%{transform:translateY(-110vh) scale(1.4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen active">
+  <img src="image1.png">
+  <button onclick="next()">Unwrap it 🎁</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen">
+  <div class="top-text">I ate ur chocolate otw</div>
+  <img src="image2.png">
+  <div class="bottom-text">HAPPY CHOCOLATE DAY</div>
+  <button onclick="next()">Click Me 💖</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen">
+  <div class="top-text">Hey my ❤️</div>
+  <img src="image3.png">
+  <button onclick="next()">Click Me 💖</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen">
+  <div class="top-text">You make my heart go</div>
+  <img src="image4.png">
+  <div class="bottom-text">(Skip a beat)</div>
+  <button onclick="next()">Click Me 💖</button>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen">
+  <div class="top-text">My mind gets</div>
+  <img src="image5.png">
+  <div class="bottom-text">when I see you ❤️</div>
+  <button onclick="next()">Click Me 💖</button>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen">
+  <div class="top-text">I give you</div>
+  <img src="image6.png">
+  <div class="bottom-text">for being there for me ❤️</div>
+  <button onclick="next()">Click Me 💖</button>
+</div>
+
+<!-- SCREEN 7 -->
+<div class="screen">
+  <div class="top-text">You are true</div>
+  <img src="image7.png">
+  <div class="bottom-text">of my life ❤️</div>
+  <button onclick="next()">Click Me 💖</button>
+</div>
+
+<!-- SCREEN 8 -->
+<div class="screen">
+  <img src="image8.png">
+  <div class="card">
+    <h2>Just a little something<br>from my heart ❤️</h2>
+    <p>
+      If love was chocolate, I'd give you the whole factory 🏭<br><br>
+      Because you deserve everything sweet 💕
+    </p>
+  </div>
+  <button onclick="next()">Next ✨</button>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen">
+  <div style="font-size:26px;color:#ff4d88;">❤️</div>
+
+  <div style="font-family:'Pacifico',cursive;font-size:34px;color:#ff2f75;margin-top:10px;">
+    STAY TUNED
+  </div>
+
+  <div style="font-family:'Pacifico',cursive;font-size:22px;color:#ff6f9c;margin-top:6px;">
+    one more surprise awaiting!
+  </div>
+
+  <div style="margin-top:20px;font-family:'Pacifico',cursive;font-size:30px;color:#ff2f75;">
+    I Love You My Choco Pie 🍫❤️
+  </div>
+
+  <div style="margin-top:6px;font-size:20px;color:#ff4d88;">
+    Happy Chocolate Day 🍫
+  </div>
+
+  <div style="margin-top:6px;font-size:15px;opacity:0.8;">
+    (You are my sweetest part of my life)
+  </div>
+
+  <div style="display:flex;justify-content:space-between;width:100%;max-width:320px;margin-top:25px;">
+    <img src="left-bear.png" style="width:120px;">
+    <img src="right-bear.png" style="width:120px;">
+  </div>
+</div>
+
+<script>
+let i=0;
+const screens=document.querySelectorAll('.screen');
+function next(){
+  screens[i].classList.remove('active');
+  i++;
+  if(i<screens.length){
+    screens[i].classList.add('active');
+  }
+}
+
+/* ❤️🎀💕 EMOJI SHOWER JS */
+const emojis=["❤️","🎀","💕"];
+setInterval(()=>{
+  const e=document.createElement("div");
+  e.className="emoji";
+  e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+},500);
+</script>
+
+</body>
+</html>
